@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JanSaarthi Pitch Deck</title>
+<style>
+  @page {
+    size: 16in 9in;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  body {
+    background-color: #0b0f19;
+    color: #f1f5f9;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 16in;
+    height: 9in;
+    page-break-after: always;
+    position: relative;
+    padding: 2.2in 1.5in 1.2in 1.5in;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    background: radial-gradient(circle at 80% 20%, rgba(37, 99, 235, 0.15) 0%, rgba(15, 23, 42, 0) 50%),
+                linear-gradient(135deg, #0b0f19 0%, #0f172a 100%);
+    overflow: hidden;
+  }
+  .slide::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: linear-gradient(90deg, #2563eb, #38bdf8, #f59e0b);
+  }
+  .slide-header {
+    margin-bottom: 0.6in;
+  }
+  .tag {
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(37, 99, 235, 0.2);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: #38bdf8;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: 9999px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: 54px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #ffffff;
+    line-height: 1.15;
+  }
+  h2 {
+    font-size: 38px;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 12px;
+  }
+  p.subtitle {
+    font-size: 24px;
+    color: #94a3b8;
+    line-height: 1.4;
+    margin-top: 12px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6in;
+    flex: 1;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.5in;
+    flex: 1;
+  }
+  .card {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 36px;
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+  }
+  .card-highlight {
+    background: rgba(37, 99, 235, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+  }
+  .card h3 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #38bdf8;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .card p, .card li {
+    font-size: 20px;
+    line-height: 1.5;
+    color: #cbd5e1;
+  }
+  .card ul {
+    list-style-type: none;
+    padding-left: 0;
+  }
+  .card li {
+    position: relative;
+    padding-left: 28px;
+    margin-bottom: 14px;
+  }
+  .card li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: #38bdf8;
+    font-weight: bold;
+  }
+  .badge-stat {
+    font-size: 52px;
+    font-weight: 800;
+    color: #38bdf8;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-size: 18px;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+  .footer {
+    position: absolute;
+    bottom: 0.5in;
+    left: 1.5in;
+    right: 1.5in;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #64748b;
+    font-size: 16px;
+    font-weight: 600;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 14px;
+  }
+  .brand-logo {
+    color: #38bdf8;
+    font-weight: 800;
+  }
+  /* Slide 1 Hero */
+  .hero-slide {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 1.5in;
+  }
+  .hero-title {
+    font-size: 76px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    background: linear-gradient(135deg, #ffffff 30%, #93c5fd 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+  .hero-desc {
+    font-size: 30px;
+    color: #94a3b8;
+    max-width: 11in;
+    line-height: 1.4;
+    margin-bottom: 48px;
+  }
+  .meta-pills {
+    display: flex;
+    gap: 16px;
+  }
+  .pill {
+    padding: 10px 24px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #cbd5e1;
+  }
+  .pill strong {
+    color: #38bdf8;
+  }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: COVER -->
+<div class="slide hero-slide">
+  <span class="tag">Wispr × Scaler · Build for Bharat Hackathon 2026</span>
+  <h1 class="hero-title">JanSaarthi</h1>
+  <p class="hero-desc">India’s Voice-First Civic Services Portal — Eliminating paperwork barriers, touts, and counter-bouncing across 250M+ Indian citizens.</p>
+  <div class="meta-pills">
+    <div class="pill">Domain: <strong>Public Infrastructure & Civic Services</strong></div>
+    <div class="pill">Live Demo: <strong>jansaarthi-gov-in.web.app</strong></div>
+    <div class="pill">Builder: <strong>Ayush Mishra</strong></div>
+  </div>
+  <div class="footer">
+    <span class="brand-logo">JanSaarthi (jansaarthi.gov.in)</span>
+    <span>Round 2 Pitch Deck · Page 1 of 6</span>
+  </div>
+</div>
+
+<!-- SLIDE 2: PROBLEM & SOLUTION -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="tag">Section 1 · Core Foundation</span>
+    <h2>Problem & Solution</h2>
+    <p class="subtitle">Why bureaucratic access in Bharat fails today, and how voice transforms it.</p>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>The Deep Citizen Problem</h3>
+      <ul>
+        <li><strong>Endless Counter-Bouncing:</strong> Citizens in Tehsils, RTOs, and Municipalities get sent in circles due to missing signatures, illegible forms, or unstated bureaucratic rules.</li>
+        <li><strong>Lost Wages & Travel Costs:</strong> Rural and daily-wage workers lose 2 to 5 full working days per certificate just traveling and standing in wrong queues.</li>
+        <li><strong>Data Leakage & Exploitation:</strong> Illiterate citizens pay local touts/middlemen and leave unencrypted Aadhaar/income PDFs on cyber café WhatsApp Web sessions.</li>
+        <li><strong>Language & Literacy Barrier:</strong> State portals exist exclusively in complex, formal English/Hindi forms impossible for keypad-phone elders to navigate.</li>
+      </ul>
+    </div>
+    <div class="card card-highlight">
+      <h3>The JanSaarthi Solution</h3>
+      <ul>
+        <li><strong>Natural Regional Voice Intake:</strong> Citizens simply speak their intent in Hindi, Hinglish, or regional dialects; AI routes to the exact department & counter.</li>
+        <li><strong>Under 3-Minute Completion:</strong> Asks 3 short conversational questions, auto-fills standard official forms, and speaks back confirmation aloud.</li>
+        <li><strong>Tokenized Slip & QR Privacy:</strong> Emits a spoken 6-digit OTP code & printed slip; zero personal PDFs left behind on shared cyber café computers.</li>
+        <li><strong>Full-Stack RBAC Architecture:</strong> Citizen Mobile View + Lobby Kiosk + Verified Counter Officer Portal with timestamped digital audit trails.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer">
+    <span class="brand-logo">JanSaarthi (jansaarthi.gov.in)</span>
+    <span>Round 2 Pitch Deck · Page 2 of 6</span>
+  </div>
+</div>
+
+<!-- SLIDE 3: WHO IT IS FOR & MARKET SIZE -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="tag">Section 2 · Addressable Market</span>
+    <h2>Who It Is For & Market Size</h2>
+    <p class="subtitle">Designed specifically for the next billion users navigating government bureaucracy.</p>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="badge-stat">250M+</div>
+      <div class="stat-label">Annual Citizen Applicants</div>
+      <p style="margin-top: 18px;">Senior citizens, smallholder farmers, daily-wage workers, and rural households requiring essential state certificates (Income, Domicile, Caste, Birth, Death, Ration updates).</p>
+    </div>
+    <div class="card">
+      <div class="badge-stat">500K+</div>
+      <div class="stat-label">Common Service Centers (CSCs)</div>
+      <p style="margin-top: 18px;">Village-level Jan Seva Kendras and urban cyber cafés serving as the frontline physical execution layer. JanSaarthi gives them instant 0-login, print-only access with zero local data leakage.</p>
+    </div>
+    <div class="card">
+      <div class="badge-stat">85,000+</div>
+      <div class="stat-label">Tehsil & Civic Counters</div>
+      <p style="margin-top: 18px;">Government revenue and municipal officers overwhelmed with illegible manual paperwork. JanSaarthi pre-screens applications and provides a 1-click Approve/Forward workflow.</p>
+    </div>
+  </div>
+  <div class="footer">
+    <span class="brand-logo">JanSaarthi (jansaarthi.gov.in)</span>
+    <span>Round 2 Pitch Deck · Page 3 of 6</span>
+  </div>
+</div>
+
+<!-- SLIDE 4: SYSTEM ARCHITECTURE & TECHNICAL SAFEGUARDS -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="tag">Section 3 · Engineering & Production Design</span>
+    <h2>Technical Architecture & Real-World Safeguards</h2>
+    <p class="subtitle">Built with battle-tested distributed principles to withstand chaotic civic field conditions.</p>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Voice & Frontend Engine</h3>
+      <ul>
+        <li><strong>Native Speech Pipeline:</strong> High-accuracy speech recognition (Web Speech API + Wispr Flow integration) tuned for noisy lobby environments with VAD noise filters.</li>
+        <li><strong>Zero-Typing UI:</strong> High-contrast touch tiles, dynamic read-back verification, and multi-language internationalization (English, Hindi, Tamil, Telugu, Marathi).</li>
+        <li><strong>Multi-Channel Portals:</strong> Citizen App, Lobby Kiosk (15s auto-wipe), and Staff Desk Portal (Role-based access with .gov.in gate).</li>
+      </ul>
+    </div>
+    <div class="card card-highlight">
+      <h3>Concurrency & Privacy Safeguards</h3>
+      <ul>
+        <li><strong>Two-Layer Concurrency Control:</strong> 20-minute short-lived edit lock on <code>(aadhaar_hash, service_type)</code> blocks counter race conditions; persistent lifecycle state stops multi-day duplicates.</li>
+        <li><strong>Sahayak Staff Override:</strong> When elders lack an Aadhaar-linked phone, in-person helpers verify physical credentials and unlock the flow using Staff PIN.</li>
+        <li><strong>Print-Only Zero-Download Modal:</strong> Cyber cafés fetch and print documents via single-use OTP without downloading PDFs to local storage.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer">
+    <span class="brand-logo">JanSaarthi (jansaarthi.gov.in)</span>
+    <span>Round 2 Pitch Deck · Page 4 of 6</span>
+  </div>
+</div>
+
+<!-- SLIDE 5: DEPENDENCIES & RISK MITIGATION -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="tag">Section 4 · Resilience & Limits</span>
+    <h2>Dependencies & Risk Mitigation</h2>
+    <p class="subtitle">What the system depends on, failure points, and architectural safety nets.</p>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <h3>Voice & AI Models</h3>
+      <p><strong>Dependency:</strong> Wispr Flow Voice API / Web Speech ASR.</p>
+      <p style="margin-top: 12px;"><strong>Risk:</strong> High API latency or intermittent rural cellular connectivity.</p>
+      <p style="margin-top: 12px; color: #38bdf8;"><strong>Mitigation:</strong> Local client-side speech recognition fallback + offline presets allowing full functionality without third-party API keys.</p>
+    </div>
+    <div class="card">
+      <h3>Verification & Identity</h3>
+      <p><strong>Dependency:</strong> UIDAI Aadhaar OTP Gateway.</p>
+      <p style="margin-top: 12px;"><strong>Risk:</strong> Unlinked mobile numbers or elderly biometric failures.</p>
+      <p style="margin-top: 12px; color: #38bdf8;"><strong>Mitigation:</strong> Built-in Sahayak Staff Override protocol and Representative/Family Codes (<code>REP-XXXX</code>) for authorized proxy family submissions.</p>
+    </div>
+    <div class="card">
+      <h3>Officer Adoption</h3>
+      <p><strong>Dependency:</strong> Institutional clerk willingness to adopt new software.</p>
+      <p style="margin-top: 12px;"><strong>Risk:</strong> Bureaucrats resisting digital dashboards or demanding paper.</p>
+      <p style="margin-top: 12px; color: #38bdf8;"><strong>Mitigation:</strong> Instant print-ready hard copy output matching standard state formats; functions with or without clerk computer interaction.</p>
+    </div>
+  </div>
+  <div class="footer">
+    <span class="brand-logo">JanSaarthi (jansaarthi.gov.in)</span>
+    <span>Round 2 Pitch Deck · Page 5 of 6</span>
+  </div>
+</div>
+
+<!-- SLIDE 6: LAUNCH PLAN & GO-TO-MARKET -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="tag">Section 5 · Execution Roadmap</span>
+    <h2>Launch Plan & Go-To-Market</h2>
+    <p class="subtitle">Phased distribution strategy from local CSC pilots to nationwide state portal integration.</p>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <h3>Phase 1: CSC Grassroots Wedge</h3>
+      <p><strong>Months 1 – 3</strong></p>
+      <ul>
+        <li>Deploy pilot across 1 Tehsil office and 50 surrounding Jan Seva Kendras / cyber cafés.</li>
+        <li>Zero government IT integration needed: CSCs adopt the print-handoff portal on Day 1 to speed up paid customer processing.</li>
+        <li>Validate 80%+ first-visit counter acceptance and sub-3-minute completion targets.</li>
+      </ul>
+    </div>
+    <div class="card card-highlight">
+      <h3>Phase 2: District Administration Rollout</h3>
+      <p><strong>Months 4 – 8</strong></p>
+      <ul>
+        <li>Partner with District Magistrates (DMs) to install self-service lobby voice kiosks at Tehsil entrances.</li>
+        <li>Train dedicated youth volunteers ("JanSaarthi Sahayaks") to assist elderly citizens at kiosk touchpoints.</li>
+        <li>Roll out official counter officer routing with authenticated .gov.in digital forwarding.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Phase 3: State e-District Scale</h3>
+      <p><strong>Months 9 – 18</strong></p>
+      <ul>
+        <li>API integration with State e-District databases, CPGRAMS grievance system, and DigiLocker.</li>
+        <li>Expand language models to 12 major Indian scheduled languages and regional dialects.</li>
+        <li>White-label deployment for Panchayati Raj institutions and Municipal Corporations nationwide.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer">
+    <span class="brand-logo">JanSaarthi (jansaarthi.gov.in)</span>
+    <span>Round 2 Pitch Deck · Page 6 of 6</span>
+  </div>
+</div>
+
+</body>
+</html>
