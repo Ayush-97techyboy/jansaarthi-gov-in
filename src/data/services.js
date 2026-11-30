@@ -188,6 +188,21 @@ export const VOICE_PRESETS = [
     serviceId: "income"
   },
   {
+    label: "Devanagari: आय प्रमाण पत्र",
+    text: "आय प्रमाण पत्र बनवाना है",
+    serviceId: "income"
+  },
+  {
+    label: "Hindi / Hinglish: Death Certificate",
+    text: "Death certificate banwana hai",
+    serviceId: "death"
+  },
+  {
+    label: "Devanagari: मृत्यु प्रमाण पत्र",
+    text: "मुझे मृत्यु प्रमाण पत्र बनवाना है",
+    serviceId: "death"
+  },
+  {
     label: "Hinglish: Ration Card",
     text: "Ration card banwana hai, parivaar ke naam jodne hain",
     serviceId: "ration"
@@ -205,32 +220,97 @@ export const VOICE_PRESETS = [
 ];
 
 export function detectServiceMatches(transcript) {
-  const t = (transcript || "").toLowerCase();
+  const raw = (transcript || "").trim();
+  const t = raw.toLowerCase();
   const matches = [];
-  if (t.includes("aay") || t.includes("income") || t.includes("salary") || t.includes("scholarship")) {
+
+  const incomeKeywords = [
+    "income", "aay", "aaya", "aaye", "salary", "scholarship", "kamai", "tankhwa", "pension",
+    "आय", "इनकम", "सैलरी", "वेतन", "छात्रवृत्ति", "कमाई", "तनख्वाह", "पेंशन", "सालाना",
+    "வருமானம்", "ఆదాయం", "उत्पन्न",
+    "counter 2", "counter two", "काउंटर 2", "काउंटर दो", "2 नंबर", "दो नंबर"
+  ];
+
+  const birthKeywords = [
+    "birth", "janm", "janam", "bachche", "bachcha", "baby", "born", "child", "navjaat", "newborn",
+    "जन्म", "बर्थ", "बच्चा", "बच्चे", "नवजात", "शिशु", "पैदाइश", "बालक",
+    "பிறப்பு", "జనన",
+    "counter 1", "counter one", "काउंटर 1", "काउंटर एक", "1 नंबर", "एक नंबर"
+  ];
+
+  const deathKeywords = [
+    "death", "mrityu", "maut", "maran", "inteqal", "guzar", "expired", "died", "demise",
+    "मृत्यु", "डेथ", "मौत", "मरण", "इंतकाल", "गुजर", "स्वर्गवास", "दिवंगत", "मयत",
+    "இறப்பு", "మరణ", "मृत्यू",
+    "counter 4", "counter four", "काउंटर 4", "काउंटर चार", "4 नंबर", "चार नंबर"
+  ];
+
+  const residenceKeywords = [
+    "residence", "niwas", "domicile", "sthanik", "address", "mool niwas", "rahivasi", "residential",
+    "निवास", "रेजिडेंस", "डोमिसाइल", "मूल निवास", "स्थानीय", "पते", "रहिवासी", "रहवासी",
+    "இருப்பிடம்", "నివాస", "अधिवास",
+    "counter 3", "counter three", "काउंटर 3", "काउंटर तीन", "3 नंबर", "तीन नंबर"
+  ];
+
+  const rationKeywords = [
+    "ration", "rashan", "khorak", "khadya", "food card", "bpl", "pds",
+    "राशन", "राशन कार्ड", "रेशन", "खाद्य", "अनाज", "कोटा", "पर्ची",
+    "ரேஷன்", "குடும்ப அட்டை", "ఆహార కార్డు", "शिधापत्रिका",
+    "counter 5", "counter five", "काउंटर 5", "काउंटर पांच", "5 नंबर", "पांच नंबर"
+  ];
+
+  const check = (keywords) => keywords.some((kw) => t.includes(kw) || raw.includes(kw));
+
+  if (check(incomeKeywords)) {
     const s = SERVICES.find((x) => x.id === "income");
     if (s && !matches.includes(s)) matches.push(s);
   }
-  if (t.includes("janm") || t.includes("birth") || t.includes("bachche") || t.includes("baby")) {
+  if (check(birthKeywords)) {
     const s = SERVICES.find((x) => x.id === "birth");
     if (s && !matches.includes(s)) matches.push(s);
   }
-  if (t.includes("mrityu") || t.includes("death")) {
+  if (check(deathKeywords)) {
     const s = SERVICES.find((x) => x.id === "death");
     if (s && !matches.includes(s)) matches.push(s);
   }
-  if (t.includes("niwas") || t.includes("residence") || t.includes("domicile")) {
+  if (check(residenceKeywords)) {
     const s = SERVICES.find((x) => x.id === "residence");
     if (s && !matches.includes(s)) matches.push(s);
   }
-  if (t.includes("ration") || t.includes("rashan")) {
+  if (check(rationKeywords)) {
     const s = SERVICES.find((x) => x.id === "ration");
     if (s && !matches.includes(s)) matches.push(s);
   }
+
+  // Fallback: check exact service name/hindiName or id matches
+  if (matches.length === 0) {
+    for (const svc of SERVICES) {
+      if (
+        t.includes(svc.id) ||
+        t.includes(svc.name.toLowerCase()) ||
+        raw.includes(svc.hindiName) ||
+        t.includes(svc.counter.toLowerCase())
+      ) {
+        if (!matches.includes(svc)) matches.push(svc);
+      }
+    }
+  }
+
   return matches;
 }
 
 export function detectServiceFromSpeech(transcript) {
   const matches = detectServiceMatches(transcript);
   return matches[0] || SERVICES[0];
+}
+
+export function getServiceAnnouncement(svc) {
+  if (!svc) return "";
+  const name = (svc.name || "").toLowerCase();
+  const counterNum = (svc.counter || "").replace(/[^0-9]/g, "");
+  const counterStr = counterNum ? `counter ${counterNum}` : (svc.counter || "counter 1").toLowerCase();
+  if (svc.id === "death") {
+    return `${name} के लिए ${counterStr} लगेगा, शुरू करने के लिए आधार बताएं.`;
+  }
+  return `${name} के लिए ${counterStr} लगेगा, शुरू करने के लिए अपना आधार बताएं.`;
 }

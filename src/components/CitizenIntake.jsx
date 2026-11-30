@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import QRCode from "qrcode";
-import { SERVICES, VOICE_PRESETS, detectServiceMatches } from "../data/services";
+import { SERVICES, VOICE_PRESETS, detectServiceMatches, getServiceAnnouncement } from "../data/services";
 import { getSpeechLangForCode } from "../i18n";
 import {
   acquireEditLockAsync,
@@ -102,22 +102,23 @@ export default function CitizenIntake({ mode, store, setStore, user, onOpenDeskW
     setAmbiguousMatches([]);
     setSelectedService(svc);
     setNoiseWarning("");
-    const reply = `Aapka ${svc.name} ke liye ${svc.department}, ${svc.counter} lagega. Shuru karne ke liye apna naam aur Aadhaar batayein.`;
+    const reply = getServiceAnnouncement(svc);
     speakText(reply, speechLang);
     setStep(2);
   }
 
   function handleVoiceIntent(spokenText, confidence = 0.94) {
-    setTranscript(spokenText);
-    setManualSpeechInput(spokenText);
+    const cleanText = (spokenText || "").trim();
+    setTranscript(cleanText);
+    setManualSpeechInput(cleanText);
     setNoiseWarning("");
-    const matches = detectServiceMatches(spokenText);
+    const matches = detectServiceMatches(cleanText);
 
     if (matches.length === 0) {
       setAmbiguousMatches([]);
       const msg = "Samajh nahi aaya—kripya Birth, Death, Income, Residence, ya Ration Certificate mein se kisi ek ka naam bolein ya neeche tile chunein.";
       setNoiseWarning(msg);
-      speakText(msg, "hi-IN");
+      speakText(msg, speechLang);
       return;
     }
 
@@ -126,15 +127,15 @@ export default function CitizenIntake({ mode, store, setStore, user, onOpenDeskW
       const names = matches.map((m) => m.name).join(" ya ");
       const msg = `Aapne ek se zyada seva boli hai (${names}). Kripya neeche se sahi seva chunein.`;
       setNoiseWarning(msg);
-      speakText(msg, "hi-IN");
+      speakText(msg, speechLang);
       return;
     }
 
     setAmbiguousMatches([]);
     const detected = matches[0];
     setSelectedService(detected);
-    const reply = `Aapka ${detected.name} ke liye ${detected.department}, ${detected.counter} lagega. Shuru karne ke liye apna naam aur Aadhaar batayein.`;
-    speakText(reply, "hi-IN");
+    const reply = getServiceAnnouncement(detected);
+    speakText(reply, speechLang);
     if (confidence < 0.72) {
       setNoiseWarning("Low speech confidence detected—please verify highlighted selection.");
     }
@@ -408,8 +409,7 @@ export default function CitizenIntake({ mode, store, setStore, user, onOpenDeskW
               {selectedService.icon} {selectedService.name} — {selectedService.department} ({selectedService.counter})
             </h3>
             <p className="spoken-quote">
-              “Aapka {selectedService.name} ke liye {selectedService.counter} lagega. Shuru karne ke liye apna Aadhaar
-              batayein.”
+              “{getServiceAnnouncement(selectedService)}”
             </p>
             <ul className="checklist">
               {selectedService.checklist.map((item) => (
