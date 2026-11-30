@@ -1,0 +1,8 @@
+node_modules
+dist
+data
+android-app
+.git
+.env
+.env.local
+*.log
