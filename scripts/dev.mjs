@@ -53,6 +53,7 @@ async function main() {
   const viteBin = process.platform === "win32" ? "npx.cmd" : "npx";
   const viteProc = spawn(viteBin, ["vite", "--host", "0.0.0.0", "--port", "5173"], {
     stdio: "inherit",
+    shell: process.platform === "win32",
     env: { ...process.env, VITE_API_TARGET: `http://127.0.0.1:${apiPort}` }
   });
   children.push(viteProc);
